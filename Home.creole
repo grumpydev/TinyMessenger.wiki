@@ -1,6 +1,6 @@
 == TinyMessenger ==
 
-TinyMessenger is an independent part of the [[https://github.com/grumpydev/TinyIoC|TinyIoC]] project and provides an event aggregator/messenger for loosely coupled communication. Some scenarios where this may prove useful :
+TinyMessenger is an independent part of the [TinyIoc](https://github.com/grumpydev/TinyIoC) project and provides an event aggregator/messenger for loosely coupled communication. Some scenarios where this may prove useful :
 
 * Communication between Controllers/ViewModels. 
 * Service classes raising "events".
