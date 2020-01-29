@@ -13,7 +13,7 @@ TinyMessenger uses a Publish/Subscribe model and is orderless, so you can subscr
 
 **"Hub" Creation**
 
-{{{
+```c#
 // Simple hub creation
 var messageHub = new TinyMessengerHub();
 
@@ -22,11 +22,11 @@ var messageHub = new TinyMessengerHub();
 // TinyIoC automatically register TinyMessenger in your root container
 // (but not child containers)
 var resolvedHub = container.Resolve<ITinyMessengerHub>();
-}}}
+```
 
 **Publishing**
 
-{{{
+```c#
 // Publishing a message delivers it to anyone registered to receive it
 // and who hasn't "filtered" the message (see Subscribing)
 //
@@ -38,11 +38,11 @@ messageHub.PublishAsync(new MyMessage());
 
 // And we can get a callback when publishing is completed
 messageHub.PublishAsync(new MyMessage(), MyCallback); // MyCallback is executed on completion
-}}}
+```
 
 **Subscribing**
 
-{{{
+```c#
 // Basic subscription, we just provide the message type 
 // we are interested in and an Action<TMessageType> to call on receipt.
 //
@@ -76,11 +76,11 @@ messageHub.Subscribe<MyMessage>((m) => { MessageBox.Show("Received via proxy"); 
 // ..this example uses a filter, strong references and supplies
 // a proxy.
 messageHub.Subscribe<MyMessageAgain>((m) => { MessageBox.Show("Message Received!"); }, (m) => m.Content == "Testing", true, DefaultTinyMessageProxy.Instance);
-}}}
+```
 
 **Unsubscribing**
 
-{{{
+```c#
 // You can use the token that the Subscribe message returns to later
 // unsubscribe, either explicitly..
 var token = messageHub.Subscribe<MyMessage>((m) => { MessageBox.Show("Message Received!"); });
@@ -91,11 +91,11 @@ messenger.Unsubscribe<TestMessage>(token );
 // to the message hub:
 var token = messageHub.Subscribe<MyMessage>((m) => { MessageBox.Show("Message Received!"); });
 token.Dispose();  //Automatically unsubscribed
-}}}
+```
 
 **Messages**
 
-{{{
+```c#
 // The basic requirement for a message is that it implements
 // ITinyMessage
 public class MyMessage : ITinyMessage
@@ -152,11 +152,11 @@ public class MyMessageAgain : GenericTinyMessage<String>
 // equal true.
 bool isCancelled = false;
 messageHub.Publish(new CancellableGenericTinyMessage<string>(this, "Testing", () => { isCancelled = true; }));
-}}}
+```
 
 **Proxies**
 
-{{{
+```c#
 // A proxy is created by implementing ITinyMessageProxy
 // with it's single method:
 //
@@ -212,4 +212,4 @@ public class ControlInvokeTinyMessageProxy : ITinyMessageProxy
             control.Invoke((Action)delegate { subscription.Deliver(message); });
     }
 }
-}}}
+```
